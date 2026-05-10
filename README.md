@@ -10,21 +10,27 @@ One-command KVM setup on a fresh Debian machine. Installs packages, configures b
 
 ## Configuration
 
-Edit `config.env` before running:
+Edit `config.env` with your network and user settings:
 
 ```bash
-# Physical network interface (check with: ip -br link)
-IFACE=enp3s0
+IFACE=enp3s0          # Physical network interface (check with: ip -br link)
 BRIDGE_IP=192.168.12.11
-BRIDGE_NETMASK=255.255.255.0
 GATEWAY=192.168.12.1
 DNS=192.168.12.1
-
-# Default VM user
 VM_USER=willyhu
-VM_SSH_KEY="ssh-ed25519 AAAA..."
-# Generate password hash with: mkpasswd --method=SHA-512 --rounds=4096
-VM_USER_PASSWD="\$6\$rounds=4096\$..."
+```
+
+Copy `.envrc.example` to `.envrc` and fill in your credentials:
+
+```bash
+cp .envrc.example .envrc
+direnv allow
+```
+
+```bash
+export VM_SSH_KEY="ssh-ed25519 AAAA..."
+# Generate with: mkpasswd --method=SHA-512 --rounds=4096
+export VM_USER_PASSWD="\$6\$rounds=4096\$..."
 ```
 
 
